@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-71C7MD759Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-71C7MD759Q');
+    document.addEventListener('click', function(e) {
+      var dp = e.target.closest('a.digital-pack-cta');
+      if (dp) {
+        gtag('event', 'digital_pack_cta', { link_url: dp.href, link_text: (dp.textContent || '').trim() });
+        return;
+      }
+      var a = e.target.closest('a.cta-btn, a.btn, a.lead-cta');
+      if (a) {
+        gtag('event', 'outbound_monetize_click', {
+          link_url: a.href,
+          link_text: (a.textContent || '').trim()
+        });
+      }
+    });
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台灣資遣費 × 失業給付與特休折現計算機｜勞退新制一次試算</title>
+  <meta name="description" content="依 2026 勞工退休金條例第12條、就業保險法與勞基法第38條：一秒精算勞退新制資遣費、失業給付 60%~80%（含眷屬加計）、以及特休未休折現金額。" />
+  <link rel="canonical" href="https://jimmycmhsieh0801-cloud.github.io/tw-severance-calc/" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4296280593601685" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 台灣資遣費 × 失業給付與特休折現計算機",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-Hant-TW",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --primary: #0284c7; --primary-dark: #0369a1;
+      --accent: #ea580c; --good: #059669; --warn: #d97706; --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 56px; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge { display: inline-block; background: #e0f2fe; color: var(--primary-dark); font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
+    h1 { font-size: 1.68rem; margin: 0 0 8px; }
+    header p { color: var(--muted); margin: 0; font-size: 0.96rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; color: var(--text); }
+    .result-box { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1px solid #bae6fd; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .metric { background: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 12px; }
+    .metric .label { font-size: 0.8rem; color: var(--muted); }
+    .metric .value { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+    .value.good { color: var(--good); }
+    .value.warn { color: var(--warn); }
+    .value.highlight { color: var(--primary-dark); }
+    .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .gear-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+    .gear-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #fff7ed; color: var(--accent); margin-bottom: 8px; }
+    .gear-card h3 { font-size: 1rem; margin: 0 0 6px; }
+    .gear-card p { font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
+    .cta-btn { display: block; text-align: center; padding: 9px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .seo-section h2 { font-size: 1.15rem; margin: 0 0 10px; }
+    .seo-section h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--primary-dark); }
+    .seo-section p, .seo-section li { font-size: 0.92rem; color: #334155; }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">依據 2026 勞退條例第 12 條 × 就業保險法 × 勞基法第 38 條</div>
+      <h1>2026 台灣資遣費 × 失業給付與特休折現計算機</h1>
+      <p>輸入月均薪資、年資、投保薪資與未休特休天數，一秒算出資遣費基數、失業給付 60%~80% 與離職可領總額</p>
+    </header>
+
+    <section class="card">
+      <div class="grid-2">
+        <div><label for="avgWage">離職前 6 個月平均工資（元，含經常性津貼）</label><input type="number" id="avgWage" value="55000" min="0" step="1000" /></div>
+        <div><label for="insuredSalary">就業保險月投保薪資（元，2026 上限 45,800）</label><input type="number" id="insuredSalary" value="45800" min="0" max="45800" step="1000" /></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div><label for="yearsInput">工作年資（整年）</label><input type="number" id="yearsInput" value="3" min="0" max="40" step="1" /></div>
+        <div><label for="monthsInput">畸零月數（0～11 個月）</label><input type="number" id="monthsInput" value="6" min="0" max="11" step="1" /></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div><label for="dependents">受扶養無工作收入眷屬人數（配偶/未成年子女/父母）</label>
+          <select id="dependents">
+            <option value="0" selected>0 人（基本給付 60%）</option>
+            <option value="1">1 人（加計 10% ➔ 70%）</option>
+            <option value="2">2 人以上（最高加計 20% ➔ 80%）</option>
+          </select>
+        </div>
+        <div><label for="unusedLeave">未休完特休天數（折算日薪）</label><input type="number" id="unusedLeave" value="7" min="0" max="60" step="0.5" /></div>
+      </div>
+
+      <div class="result-box">
+        <div class="result-grid">
+          <div class="metric"><div class="label">勞退新制資遣費（基數 <span id="sevMonthsEl">--</span>）</div><div class="value highlight" id="sevPayEl">--</div></div>
+          <div class="metric"><div class="label">特休未休折現工資</div><div class="value" id="leavePayEl">--</div></div>
+          <div class="metric"><div class="label">公司應給付小計（資遣＋特休）</div><div class="value good" id="immediateTotalEl">--</div></div>
+          <div class="metric"><div class="label">每月失業給付（就業保險）</div><div class="value warn" id="unempMonthEl">--</div></div>
+          <div class="metric"><div class="label">資遣＋特休＋6個月失業給付總計</div><div class="value good" id="grandTotalEl">--</div></div>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" id="copyResultBtn" style="width:100%;padding:9px 12px;border:1px solid #0284c7;border-radius:8px;background:#e0f2fe;color:#0369a1;font-weight:700;font-size:0.88rem;cursor:pointer;">📋 一鍵複製試算結果摘要（貼到 Line / Threads 討論）</button>
+        </div>
+        <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <a class="cta-btn lead-cta" href="https://richart.tw/TSDIB_RichartWeb/RC07/RC070100?sn=9Y63I&utm_source=richart&utm_medium=app&utm_campaign=richart_mgm_20230701" target="_blank" rel="noopener noreferrer nofollow" style="background:#ea580c;">資遣費放 Richart 享 3.5% 高利緊急預備金 →</a>
+          <a class="cta-btn lead-cta" href="https://applydawho.sinopac.com/OpenAccount/OpenAccount?utm_source=dawhoapp&utm_medium=hyperlink&utm_term=nonpaid&utm_content=na&utm_campaign=mgm_202607&openExternalBrowser=1&tko=6U1H2HG" target="_blank" rel="noopener noreferrer nofollow" style="background:#0284c7;">拆單停泊永豐大戶 30 萬高利活存不降息 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size: 1.15rem; margin: 0 0 6px;">離職／轉職期緊急預備金停泊與省錢工具推薦</h2>
+      <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.88rem;">妥善停泊資遣費與特休折現，確保轉職期間現金流充裕且領取最高活存利息（含合作推廣連結）</p>
+      <div class="gear-grid" id="gearGrid"></div>
+    </section>
+
+    <article class="card seo-section">
+      <h2>2026 勞退新制資遣費與失業給付核心公式總整理</h2>
+      <p>依《勞工退休金條例》第 12 條規定，2005 年 7 月後到職適用「勞退新制」之勞工，遭非自願離職（資遣）時，資遣費計算方式為：<strong>平均工資 × 0.5 × 工作年資</strong>（未滿 1 年之畸零月數依比例計算，最高以發給 <strong>6 個月</strong>平均工資為限，即年資滿 12 年達上限）。</p>
+      <table>
+        <thead><tr><th>法定權益項目</th><th>2026 法定公式依據</th><th>重要門檻與上限說明</th></tr></thead>
+        <tbody>
+          <tr><td>勞退新制資遣費</td><td>平均工資 × 0.5 × 年資</td><td>最高發給 6 個月；雇主須於終止契約後 30 日內發給</td></tr>
+          <tr><td>就業保險失業給付</td><td>月投保薪資 × 60%（眷屬每名 +10%）</td><td>最高加計至 80%；一般最長領 6 個月（45歲以上或身障最長 9 個月）</td></tr>
+          <tr><td>特休未休工資折現</td><td>（月薪 ÷ 30）× 未休特休天數</td><td>不論離職原因，結清時未休完特休均應折發工資</td></tr>
+        </tbody>
+      </table>
+      <h3>常見問題 (FAQ)</h3>
+      <p><strong>Q1：被資遣還可以領「預告工資」嗎？</strong><br>若雇主未依法提前預告（年資 3 個月以上未滿 1 年須提前 10 日、1 年以上未滿 3 年提前 20 日、3 年以上提前 30 日），不足的天數雇主必須另外給付「預告期間工資」，且不計入資遣費內。</p>
+      <p><strong>Q2：申請失業給付需要準備什麼？</strong><br>離職時務必向公司索取「非自願離職證明書」，於離職退保後 2 年內攜帶身分證、存摺與離職證明親赴公立就業服務機構辦理求職登記與失業認定。</p>
+      <p><strong>Q3：資遣費需要繳納綜合所得稅嗎？</strong><br>資遣費屬於「退職所得」，在財政部訂定之退職所得定額免稅額度內（按服務年資計算）完全免稅，不會被多扣稅款。</p>
+    </article>
+
+    <footer>
+      <p>註：本試算結果依勞動部公開公式估算，若含勞退舊制年資、資遣預告工資或提早就業獎助津貼請依主管機關核定為準。 | <a href="https://jimmycmhsieh0801-cloud.github.io/">更多實用工具總目錄</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/privacy.html">隱私權政策</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/about.html">關於本站</a></p>
+      <div class="cross-nav" style="margin:12px auto;font-size:0.84rem;line-height:1.9;"><strong>🔥 熱門免費試算工具（共 21 站）：</strong><a href="https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/">蝦皮賣家毛利試算</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-nhi-supplement-calc/">二代健保2.11%</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-severance-calc/">資遣費與失業給付</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/demo-b2b-quote.html">🔥 B2B報價與CSV彙整Demo</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-bank-interest-calc/">2026高利活存</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-stock-fee-calc/">台股2折手續費</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-labor-pension-calc/">勞退自提6%</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-income-tax-calc/">2026所得稅</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-mortgage-calc/">房貸寬限期</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/services.html">NT$299/399工具包</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/">🏠 全部 21 站總目錄</a></div>
+      <div class="lead-box" style="margin:14px auto 8px;padding:12px 14px;border:1px dashed #94a3b8;border-radius:10px;background:#f8fafc;max-width:720px;font-size:0.86rem;color:#334155;">📊 <strong>2026 上班族節稅理財 Excel 工具包：</strong><a class="digital-pack-cta" href="https://jimmycmhsieh0801-cloud.github.io/services.html#finance-pack" style="color:#059669;font-weight:700;text-decoration:underline;">NT$ 299 帶走 2026 報稅＋活存拆單＋ETF 避健保 Excel 工具包 →</a><br/>💼 <strong>企業／個人客製化開發：</strong>需要 Excel 報價單轉網頁、Python 自動化爬蟲報表、或專屬試算工具（<strong>NT$ 1,800 起・3 天交付</strong>）？ <a class="lead-cta" href="https://jimmycmhsieh0801-cloud.github.io/services.html" style="color:#0284c7;font-weight:700;text-decoration:underline;">查看方案與 3 個實作 Demo →</a></div>
+    </footer>
+  </div>
+
+  <script src="affiliate_config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (typeof AFFILIATE_GEARS !== "undefined") {
+      const grid = document.getElementById("gearGrid");
+      if (grid && !grid.innerHTML.trim()) {
+        grid.innerHTML = AFFILIATE_GEARS.map(
+          (g) => `
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">${g.tag}</span>
+              <h3>${g.title}</h3>
+              <p>${g.desc}</p>
+            </div>
+            <a class="cta-btn" href="${g.url}" target="_blank" rel="noopener noreferrer nofollow">${g.cta} →</a>
+          </div>`
+        ).join("");
+      }
+    }
+  </script>
+</body>
+</html>
