@@ -14,11 +14,11 @@ const AFFILIATE_GEARS = [
     cta: "透過邀請連結開立大戶"
   },
   {
-    tag: "轉職面試筆電裝備",
-    title: "輕薄商務筆電 / 護眼螢幕熱銷榜",
-    desc: "轉職進修、遠端工作或準備作品集必備高效能設備，比價省下更多預備金。",
-    url: "https://s.shopee.tw/5fqZmHhFx7",
-    cta: "查看熱銷辦公省錢裝備"
+    tag: "遠端面試筆電配件",
+    title: "65W / 100W GaN 氮化鎵多孔快充頭",
+    desc: "遠端面試、外出趕場或咖啡廳準備作品集必備，同時充筆電與手機免帶笨重變壓器。",
+    url: "https://s.shopee.tw/2VtY1nVxTY",
+    cta: "比價多孔 GaN 快充頭"
   },
   {
     tag: "居家省錢提神",
